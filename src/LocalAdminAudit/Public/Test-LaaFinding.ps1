@@ -31,7 +31,7 @@ function Test-LaaFinding {
         Also list the members of domain groups found in Administrators, resolved through
         nested groups over LDAP. Each nested member is a finding with Via set to the group
         path. Groups already visited are skipped, so membership loops end. Broad groups
-        are not expanded.
+        are not expanded, and a broad group nested in an expected group is Unexpected.
     .PARAMETER Server
         Domain controller or domain to query. Defaults to the current domain.
     .PARAMETER Credential
@@ -165,13 +165,17 @@ function Test-LaaFinding {
                         $nestedVerdict = 'Expected'
                         $nestedReason = $nestedRule.Reason
                     }
-                    elseif ($verdict -eq 'Expected') {
+                    elseif ($verdict -eq 'Expected' -and $nestedFlags -notcontains 'BroadGroup') {
                         $nestedVerdict = 'Expected'
                         $nestedReason = "Member of $($nested.Via): $reason"
                     }
                     else {
                         $nestedVerdict = 'Unexpected'
                         $nestedReason = "Member of $($nested.Via), which is not expected"
+                        if ($verdict -eq 'Expected') {
+                            # A broad group nested in an expected group makes everyone an admin.
+                            $nestedReason = "Member of $($nested.Via)"
+                        }
                         if ($nestedFlags.Count -gt 0) {
                             $nestedReason += '; ' + (Get-LaaUnexpectedReason -Flag $nestedFlags -FlagsOnly)
                         }

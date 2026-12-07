@@ -425,6 +425,20 @@ Describe 'Test-LaaFinding' {
             $result[1].Reason | Should -Be 'Member of CONTOSO\Domain Admins: Domain Admins (RID 512)'
         }
 
+        It 'does not let a broad group inherit Expected from its parent group' {
+            $script:Groups['CN=Domain Admins,CN=Users,DC=contoso,DC=com'] = @(
+                New-DirectoryAccount -Name 'Domain Users' -Sid "$($script:DomainSid)-513" -Kind 'Group' -Dn 'CN=Domain Users,CN=Users,DC=contoso,DC=com'
+            )
+            $member = New-Member -Name 'Domain Admins' -Sid "$($script:DomainSid)-512" -Type 'Group'
+
+            $result = @($member | Test-LaaFinding -ExpandGroups)
+
+            $result[1].Account | Should -Be 'CONTOSO\Domain Users'
+            $result[1].Status | Should -Be 'Unexpected'
+            $result[1].Flags | Should -Be @('BroadGroup')
+            $result[1].Reason | Should -Be 'Member of CONTOSO\Domain Admins; broad group: all of its members are local admins'
+        }
+
         It 'applies config rules to nested members' {
             $member = New-Member -Name 'IT Admins' -Sid "$($script:DomainSid)-2000" -Type 'Group'
 

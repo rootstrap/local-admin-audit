@@ -28,7 +28,7 @@ function Compare-LaaBaseline {
     .PARAMETER Path
         JSON export of the current run.
     .EXAMPLE
-        $results | ConvertTo-Json -Depth 5 | Set-Content .\baseline.json
+        $results | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 .\baseline.json
         # ... a month later:
         Get-LaaTarget | Get-LaaLocalAdmin | Compare-LaaBaseline -BaselinePath .\baseline.json
     .EXAMPLE

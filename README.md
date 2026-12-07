@@ -65,7 +65,7 @@ Every membership gets a `Status` (`Expected` or `Unexpected`), a `Reason` and `F
 
 The config is a `.psd1` or `.json` file (see [`examples/laa.config.psd1`](examples/laa.config.psd1)) with `UseDefaultExpected`, `LapsAccountName`, `ExpectedMembers` and per-host or per-OU `Exceptions`. Entries are a name pattern (`'CONTOSO\Workstation Admins'`, `'*\SCCM-*'` for any domain, `'.\LapsAdmin'` for a local account) or a SID pattern (`'S-1-5-21-*-1105'`), with an optional `Reason`. OU exceptions look the computer up in AD. Unknown keys are rejected so a typo cannot quietly hide findings.
 
-`-ExpandGroups` adds one finding per nested member, with `Via` showing the group path (`CONTOSO\IT Admins > Helpdesk`). Each group is read once, so membership loops end. Broad groups are not expanded, and AD does not list members whose primary group is the group. Members of an expected group are expected unless their own rule says otherwise. Findings have `ComputerName`, `Account` (`DOMAIN\Name`, `.\Name` for local accounts, or the SID), `MemberName`, `MemberDomain`, `MemberSid`, `MemberType`, `IsLocal`, `IsOrphanedSid`, `AccountEnabled`, `Via`, `Status`, `Reason` and `Flags`. Computers that could not be read produce no findings.
+`-ExpandGroups` adds one finding per nested member, with `Via` showing the group path (`CONTOSO\IT Admins > Helpdesk`). Each group is read once, so membership loops end. Broad groups are not expanded, and AD does not list members whose primary group is the group. Members of an expected group are expected unless their own rule says otherwise, except broad groups, which stay unexpected. Findings have `ComputerName`, `Account` (`DOMAIN\Name`, `.\Name` for local accounts, or the SID), `MemberName`, `MemberDomain`, `MemberSid`, `MemberType`, `IsLocal`, `IsOrphanedSid`, `AccountEnabled`, `Via`, `Status`, `Reason` and `Flags`. Computers that could not be read produce no findings.
 
 ### Summaries: `Get-LaaSummary`
 
@@ -79,7 +79,7 @@ Per account you get `Account`, `MemberSid`, `MemberType`, `ComputerCount`, `Unex
 ### What changed since last time: `Compare-LaaBaseline`
 
 ```powershell
-$results | ConvertTo-Json -Depth 5 | Set-Content .\baseline.json
+$results | ConvertTo-Json -Depth 5 | Set-Content -Encoding UTF8 .\baseline.json
 # ... next month
 Get-LaaTarget | Get-LaaLocalAdmin | Compare-LaaBaseline -BaselinePath .\baseline.json
 Compare-LaaBaseline -BaselinePath .\2026-11.json -Path .\2026-12.json
