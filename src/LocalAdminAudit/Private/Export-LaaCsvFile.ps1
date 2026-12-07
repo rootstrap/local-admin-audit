@@ -3,7 +3,7 @@ function Export-LaaCsvFile {
     .SYNOPSIS
         Writes objects to a UTF-8 CSV file with a fixed column list.
     .DESCRIPTION
-        The header is always written, even when there are no rows, so a clean run still
+        Path must be a file-system path (not a PowerShell drive path). The header is always written, even when there are no rows, so a clean run still
         produces a file with the expected columns. Values go through ConvertTo-LaaCsvField.
     #>
     [CmdletBinding()]
@@ -41,5 +41,6 @@ function Export-LaaCsvFile {
         }
         $lines = @($rows | ConvertTo-Csv @csvArgs)
     }
-    Set-Content -LiteralPath $Path -Value $lines -Encoding UTF8
+    # UTF-8 with a BOM on every edition, so Excel shows non-ASCII account names correctly.
+    [System.IO.File]::WriteAllLines($Path, [string[]] $lines, (New-Object -TypeName 'System.Text.UTF8Encoding' -ArgumentList $true))
 }

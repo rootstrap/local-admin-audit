@@ -104,6 +104,17 @@ Describe 'Invoke-LocalAdminAudit' {
             Should -Invoke -ModuleName LocalAdminAudit -CommandName Invoke-LaaLdapSearch -Times 0 -Exactly
         }
 
+        It 'takes computer names from a file without querying AD' {
+            $list = Join-Path -Path $TestDrive -ChildPath 'hosts.txt'
+            Set-Content -LiteralPath $list -Value @('pc1', 'pc2') -Encoding UTF8
+
+            $result = Invoke-LocalAdminAudit -Path $list -OutputPath $script:Out -ReportName 'file'
+
+            $result.ComputerCount | Should -Be 2
+            $result.SuccessCount | Should -Be 2
+            Should -Invoke -ModuleName LocalAdminAudit -CommandName Invoke-LaaLdapSearch -Times 0 -Exactly
+        }
+
         It 'writes reports with no rows when no computers are found' {
             Mock -ModuleName LocalAdminAudit -CommandName Invoke-LaaLdapSearch -MockWith { }
 
@@ -132,16 +143,27 @@ Describe 'Invoke-LocalAdminAudit' {
             $formula.Account | Should -Be 'CONTOSO\=HYPERLINK("http://x")'
         }
 
-        It 'writes the status CSV with one row per computer, unread hosts first' {
+        It 'writes the status CSV with the computers that could not be read' {
+            Mock -ModuleName LocalAdminAudit -CommandName Open-LaaCimSession -MockWith { throw (New-Object -TypeName System.UnauthorizedAccessException -ArgumentList 'Access is denied.') } -ParameterFilter { $ComputerName -like 'pc2*' }
+
             $result = Invoke-LocalAdminAudit -OutputPath $script:Out -ReportName 'status'
 
             Get-CsvHeader -Path $result.StatusCsvPath | Should -Be $script:StatusColumns
             $rows = @(Import-Csv -LiteralPath $result.StatusCsvPath)
-            $rows.ComputerName | Should -Be @('offline.contoso.com', 'pc1.contoso.com', 'pc2.contoso.com')
-            $rows[0].Status | Should -Be 'Unreachable'
-            $rows[0].Online | Should -Be 'False'
-            $rows[1].Status | Should -Be 'Success'
-            $rows[1].MemberCount | Should -Be '4'
+            $rows.ComputerName | Should -Be @('pc2.contoso.com', 'offline.contoso.com')
+            $rows.Status | Should -Be @('AccessDenied', 'Unreachable')
+            $rows[1].Online | Should -Be 'False'
+            $rows[0].Message | Should -Not -BeNullOrEmpty
+            $result.AccessDeniedCount | Should -Be 1
+        }
+
+        It 'writes the CSV files as UTF-8 with a byte order mark' {
+            $result = Invoke-LocalAdminAudit -OutputPath $script:Out -ReportName 'bom'
+
+            foreach ($path in @($result.MembershipCsvPath, $result.StatusCsvPath)) {
+                $bytes = [System.IO.File]::ReadAllBytes($path)
+                $bytes[0..2] | Should -Be @(0xEF, 0xBB, 0xBF)
+            }
         }
     }
 

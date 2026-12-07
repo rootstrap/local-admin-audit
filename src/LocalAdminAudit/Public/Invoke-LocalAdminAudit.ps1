@@ -8,7 +8,7 @@ function Invoke-LocalAdminAudit {
         four files to OutputPath:
 
           <ReportName>-memberships.csv  one row per membership with Status, Reason and Flags
-          <ReportName>-status.csv       one row per computer (Success, Unreachable, AccessDenied, Error)
+          <ReportName>-status.csv       computers that could not be read (Unreachable, AccessDenied, Error)
           <ReportName>.json             the full run; use it as -BaselinePath next time
           <ReportName>.html             single-file report, no external resources
 

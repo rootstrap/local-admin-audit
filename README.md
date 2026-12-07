@@ -28,7 +28,7 @@ Invoke-LocalAdminAudit -Path .\computers.txt -OutputPath .\reports
 It runs the steps below in order (targets, collection, analysis, optional baseline diff) and writes four files named after `-ReportName` (default `LocalAdminAudit-<yyyyMMdd-HHmmss>`):
 
 - `<name>-memberships.csv`: one row per membership with `ComputerName`, `Account`, `MemberName`, `MemberDomain`, `MemberSid`, `MemberType`, `IsLocal`, `IsOrphanedSid`, `AccountEnabled`, `Via`, `Status`, `Reason` and `Flags` (joined with `; `).
-- `<name>-status.csv`: one row per computer with `ComputerName`, `Status`, `Online`, `Method`, `MemberCount` and `Message`, computers that could not be read first.
+- `<name>-status.csv`: the computers that could not be read (unreachable, access denied, error) with `ComputerName`, `Status`, `Online`, `Method`, `MemberCount` and `Message`. Every computer's status is in the JSON.
 - `<name>.json`: the whole run (computers with their members and status, findings, changes). Pass it as `-BaselinePath` next time.
 - `<name>.html`: a single file with summary cards, the top unexpected accounts, a sortable and filterable membership table, the computers that could not be read and, with `-BaselinePath`, the changes. CSS and JavaScript are inline, nothing is loaded from the network, and every value is HTML-encoded.
 

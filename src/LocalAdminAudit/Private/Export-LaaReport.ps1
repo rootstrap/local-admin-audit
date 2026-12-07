@@ -4,7 +4,7 @@ function Export-LaaReport {
         Writes the four report files of one audit run and returns their paths.
     .DESCRIPTION
         <Name>-memberships.csv  one row per membership (Test-LaaFinding output)
-        <Name>-status.csv       one row per computer: Status, Online, Method, MemberCount, Message
+        <Name>-status.csv       computers that could not be read: Status, Online, Method, MemberCount, Message
         <Name>.json             the whole run; pass it as -BaselinePath next time
         <Name>.html             single-file report (ConvertTo-LaaHtmlReport)
     #>
@@ -43,8 +43,8 @@ function Export-LaaReport {
     Export-LaaCsvFile -Path $paths.MembershipCsvPath -Column $membershipColumns -InputObject $Finding
 
     $statusColumns = @('ComputerName', 'Status', 'Online', 'Method', 'MemberCount', 'Message')
-    $sortedResults = @($Result | Where-Object { $null -ne $_ } | Sort-Object -Property @{ Expression = { $_.Status -eq 'Success' } }, ComputerName)
-    Export-LaaCsvFile -Path $paths.StatusCsvPath -Column $statusColumns -InputObject $sortedResults
+    $notRead = @($Result | Where-Object { $null -ne $_ -and $_.Status -ne 'Success' } | Sort-Object -Property Status, ComputerName)
+    Export-LaaCsvFile -Path $paths.StatusCsvPath -Column $statusColumns -InputObject $notRead
 
     # Computers keeps the Get-LaaLocalAdmin records (with Status) so Compare-LaaBaseline
     # can tell an offline computer from one whose admins were removed.
