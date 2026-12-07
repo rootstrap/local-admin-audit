@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Local administrators audit</title><style>:root { --surface: #fcfcfb; --card: #ffffff; --text: #0b0b0b; --muted: #52514e; --line: #e1e0d9; --good: #006300; --critical: #d03b3b; --serious: #b4501f; }
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #1a1a19; --card: #232322; --text: #f0efec; --muted: #c3c2b7; --line: #383835; --good: #0ca30c; --critical: #ef6b6b; --serious: #ec835a; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; padding: 24px; background: var(--surface); color: var(--text); font: 14px/1.45 "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1 { margin: 0 0 4px; font-size: 22px; }
+h2 { margin: 32px 0 8px; font-size: 17px; }
+.muted { color: var(--muted); }
+.cards { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px 16px; min-width: 150px; }
+.card .value { font-size: 28px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.card .label { color: var(--muted); font-size: 13px; }
+.card.alert .value { color: var(--critical); }
+table { border-collapse: collapse; width: 100%; background: var(--card); border: 1px solid var(--line); }
+th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: top; word-break: break-word; }
+th { cursor: pointer; user-select: none; white-space: nowrap; color: var(--muted); font-weight: 600; }
+th[aria-sort="ascending"]::after { content: " \25B2"; }
+th[aria-sort="descending"]::after { content: " \25BC"; }
+.badge { font-weight: 600; white-space: nowrap; }
+.badge.unexpected::before, .badge.added::before { content: "\26A0 "; }
+.badge.unexpected, .badge.added { color: var(--critical); }
+.badge.expected::before, .badge.removed::before { content: "\2713 "; }
+.badge.expected, .badge.removed { color: var(--good); }
+.badge.unreachable, .badge.accessdenied, .badge.error { color: var(--serious); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+.filters input, .filters select { font: inherit; padding: 4px 8px; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 4px; }
+.filters input { min-width: 260px; }
+footer { margin-top: 32px; color: var(--muted); font-size: 12px; }</style></head><body><h1>Local administrators audit</h1><div class="muted">Generated 2026-12-07 11:44:54 -03:00 by LocalAdminAudit (read-only).</div><section class="cards"><div class="card"><div class="value">7</div><div class="label">Computers</div></div><div class="card"><div class="value">5</div><div class="label">Read successfully</div></div><div class="card alert"><div class="value">2</div><div class="label">Not read (unreachable, denied, error)</div></div><div class="card"><div class="value">20</div><div class="label">Admin memberships</div></div><div class="card alert"><div class="value">4</div><div class="label">Unexpected memberships</div></div><div class="card alert"><div class="value">3</div><div class="label">Computers with unexpected admins</div></div><div class="card alert"><div class="value">4</div><div class="label">Changes since baseline</div></div></section><h2>Top unexpected accounts</h2><table id="top-accounts" class="sortable"><thead><tr><th scope="col" tabindex="0">Account</th><th scope="col" tabindex="0">Type</th><th scope="col" tabindex="0">Unexpected on (computers)</th><th scope="col" tabindex="0">Admin on (computers)</th><th scope="col" tabindex="0">Flags</th></tr></thead><tbody><tr><td>.\helpdesk</td><td>User</td><td>1</td><td>1</td><td>LocalAccount</td></tr><tr><td>CONTOSO\Domain Users</td><td>Group</td><td>1</td><td>1</td><td>BroadGroup</td></tr><tr><td>CONTOSO\jdoe</td><td>User</td><td>1</td><td>1</td><td>DomainUser</td></tr><tr><td>S-1-5-21-1111111111-2222222222-3333333333-1187</td><td>Unknown</td><td>1</td><td>1</td><td>OrphanedSid</td></tr></tbody></table><h2>Memberships</h2><div class="filters"><input id="filter-text" type="search" placeholder="Filter by computer, account, reason..." aria-label="Filter memberships"><select id="filter-status" aria-label="Status"><option value="">All statuses</option><option value="Unexpected">Unexpected</option><option value="Expected">Expected</option></select><span id="filter-count" class="muted"></span></div><table id="memberships" class="sortable" data-status-column="4"><thead><tr><th scope="col" tabindex="0">Computer</th><th scope="col" tabindex="0">Account</th><th scope="col" tabindex="0">Type</th><th scope="col" tabindex="0">Via</th><th scope="col" tabindex="0">Status</th><th scope="col" tabindex="0">Reason</th><th scope="col" tabindex="0">Flags</th></tr></thead><tbody><tr><td>WS-0102</td><td>CONTOSO\jdoe</td><td>User</td><td></td><td><span class="badge unexpected">Unexpected</span></td><td>Not in the expected-admins list; domain user added directly instead of through a group</td><td>DomainUser</td></tr><tr><td>WS-0103</td><td>CONTOSO\Domain Users</td><td>Group</td><td></td><td><span class="badge unexpected">Unexpected</span></td><td>Not in the expected-admins list; broad group: all of its members are local admins</td><td>BroadGroup</td></tr><tr><td>WS-0104</td><td>.\helpdesk</td><td>User</td><td></td><td><span class="badge unexpected">Unexpected</span></td><td>Not in the expected-admins list; non-built-in local account</td><td>LocalAccount</td></tr><tr><td>WS-0104</td><td>S-1-5-21-1111111111-2222222222-3333333333-1187</td><td>Unknown</td><td></td><td><span class="badge unexpected">Unexpected</span></td><td>Not in the expected-admins list; orphaned SID of a deleted account</td><td>OrphanedSid</td></tr><tr><td>SQL-01</td><td>.\Administrator</td><td>User</td><td></td><td><span class="badge expected">Expected</span></td><td>Built-in Administrator account (RID 500)</td><td></td></tr><tr><td>SQL-01</td><td>CONTOSO\Domain Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Domain Admins (RID 512)</td><td></td></tr><tr><td>SQL-01</td><td>CONTOSO\SQL Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>DBA team on SQL servers</td><td></td></tr><tr><td>WS-0101</td><td>.\Administrator</td><td>User</td><td></td><td><span class="badge expected">Expected</span></td><td>Built-in Administrator account (RID 500)</td><td></td></tr><tr><td>WS-0101</td><td>.\LapsAdmin</td><td>User</td><td></td><td><span class="badge expected">Expected</span></td><td>LAPS-managed local account</td><td></td></tr><tr><td>WS-0101</td><td>CONTOSO\Domain Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Domain Admins (RID 512)</td><td></td></tr><tr><td>WS-0101</td><td>CONTOSO\Workstation Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Desktop support team</td><td></td></tr><tr><td>WS-0102</td><td>.\Administrator</td><td>User</td><td></td><td><span class="badge expected">Expected</span></td><td>Built-in Administrator account (RID 500)</td><td></td></tr><tr><td>WS-0102</td><td>CONTOSO\Domain Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Domain Admins (RID 512)</td><td></td></tr><tr><td>WS-0102</td><td>CONTOSO\Workstation Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Desktop support team</td><td></td></tr><tr><td>WS-0103</td><td>.\Administrator</td><td>User</td><td></td><td><span class="badge expected">Expected</span></td><td>Built-in Administrator account (RID 500)</td><td></td></tr><tr><td>WS-0103</td><td>CONTOSO\Domain Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Domain Admins (RID 512)</td><td></td></tr><tr><td>WS-0103</td><td>CONTOSO\Workstation Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Desktop support team</td><td></td></tr><tr><td>WS-0104</td><td>.\Administrator</td><td>User</td><td></td><td><span class="badge expected">Expected</span></td><td>Built-in Administrator account (RID 500)</td><td></td></tr><tr><td>WS-0104</td><td>CONTOSO\Domain Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Domain Admins (RID 512)</td><td></td></tr><tr><td>WS-0104</td><td>CONTOSO\Workstation Admins</td><td>Group</td><td></td><td><span class="badge expected">Expected</span></td><td>Desktop support team</td><td></td></tr></tbody></table><h2>Computers not read</h2><table id="not-read" class="sortable"><thead><tr><th scope="col" tabindex="0">Computer</th><th scope="col" tabindex="0">Status</th><th scope="col" tabindex="0">Message</th></tr></thead><tbody><tr><td>WS-0106</td><td><span class="badge accessdenied">AccessDenied</span></td><td>WinRM: Access is denied.</td></tr><tr><td>WS-0105</td><td><span class="badge unreachable">Unreachable</span></td><td>No response on TCP 5985, 135, 445 within 1000 ms.</td></tr></tbody></table><h2>Changes since baseline</h2><div class="muted">Baseline: sample-baseline.json</div><table id="changes" class="sortable"><thead><tr><th scope="col" tabindex="0">Change</th><th scope="col" tabindex="0">Computer</th><th scope="col" tabindex="0">Account</th><th scope="col" tabindex="0">Type</th></tr></thead><tbody><tr><td><span class="badge newcomputer">NewComputer</span></td><td>SQL-01</td><td></td><td></td></tr><tr><td><span class="badge added">Added</span></td><td>WS-0102</td><td>CONTOSO\jdoe</td><td>User</td></tr><tr><td><span class="badge added">Added</span></td><td>WS-0103</td><td>CONTOSO\Domain Users</td><td>Group</td></tr><tr><td><span class="badge removed">Removed</span></td><td>WS-0104</td><td>CONTOSO\contractor7</td><td>User</td></tr></tbody></table><footer>LocalAdminAudit only reads group membership. It never changes it, never stores credentials and never tries passwords.</footer><script>(function () {
+  function cellText(row, index) { var cell = row.cells[index]; return cell ? cell.textContent.trim() : ''; }
+  function compare(a, b) {
+    var x = parseFloat(a), y = parseFloat(b);
+    if (!isNaN(x) && !isNaN(y) && String(x) === a && String(y) === b) { return x - y; }
+    return a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true });
+  }
+  function sortBy(table, header, index) {
+    var descending = header.getAttribute('aria-sort') === 'ascending';
+    var headers = table.tHead.rows[0].cells;
+    for (var i = 0; i < headers.length; i++) { headers[i].removeAttribute('aria-sort'); }
+    header.setAttribute('aria-sort', descending ? 'descending' : 'ascending');
+    var body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    rows.sort(function (r1, r2) { var c = compare(cellText(r1, index), cellText(r2, index)); return descending ? -c : c; });
+    for (var j = 0; j < rows.length; j++) { body.appendChild(rows[j]); }
+  }
+  var tables = document.querySelectorAll('table.sortable');
+  Array.prototype.forEach.call(tables, function (table) {
+    Array.prototype.forEach.call(table.tHead.rows[0].cells, function (header, index) {
+      header.addEventListener('click', function () { sortBy(table, header, index); });
+      header.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sortBy(table, header, index); } });
+    });
+  });
+  var table = document.getElementById('memberships');
+  var text = document.getElementById('filter-text');
+  var status = document.getElementById('filter-status');
+  var count = document.getElementById('filter-count');
+  if (!table || !text || !status) { return; }
+  var statusIndex = parseInt(table.getAttribute('data-status-column'), 10);
+  function applyFilter() {
+    var needle = text.value.trim().toLowerCase();
+    var wanted = status.value;
+    var shown = 0;
+    Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+      var visible = (!needle || row.textContent.toLowerCase().indexOf(needle) !== -1) && (!wanted || cellText(row, statusIndex) === wanted);
+      row.style.display = visible ? '' : 'none';
+      if (visible) { shown++; }
+    });
+    count.textContent = shown + ' of ' + table.tBodies[0].rows.length + ' shown';
+  }
+  text.addEventListener('input', applyFilter);
+  status.addEventListener('change', applyFilter);
+  applyFilter();
+})();</script></body></html>

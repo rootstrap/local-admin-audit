@@ -1,0 +1,80 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+jobs:
+  test-windows-powershell:
+    name: windows-latest / Windows PowerShell 5.1 (tests)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pester 5
+        run: |
+          [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+          Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name Pester -MinimumVersion 5.0.0 -MaximumVersion 5.99.99 -Scope CurrentUser -Force -SkipPublisherCheck
+      - name: Test
+        run: ./build.ps1 -Task Test
+
+  release:
+    name: Lint, test, package and publish the GitHub release
+    needs: test-windows-powershell
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Pester 5 and PSScriptAnalyzer
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module -Name Pester -MinimumVersion 5.0.0 -MaximumVersion 5.99.99 -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module -Name PSScriptAnalyzer -Scope CurrentUser -Force
+      - name: Check that the tag matches the manifest version
+        run: |
+          $version = (Import-PowerShellDataFile -Path ./src/LocalAdminAudit/LocalAdminAudit.psd1).ModuleVersion
+          if ($env:TAG -ne "v$version") {
+              throw "Tag '$env:TAG' does not match ModuleVersion '$version' (expected 'v$version')."
+          }
+      - name: Lint
+        run: ./build.ps1 -Task Lint
+      - name: Test
+        run: ./build.ps1 -Task Test
+      - name: Package
+        run: ./build.ps1 -Task Package
+      - name: Check the package imports
+        run: |
+          $zip = Get-ChildItem -Path ./out -Filter 'LocalAdminAudit-*.zip' | Select-Object -First 1
+          $extract = Join-Path -Path $env:RUNNER_TEMP -ChildPath 'laa-package'
+          Expand-Archive -Path $zip.FullName -DestinationPath $extract -Force
+          Test-ModuleManifest -Path (Join-Path -Path $extract -ChildPath 'LocalAdminAudit/LocalAdminAudit.psd1') -ErrorAction Stop | Out-Null
+          Import-Module -Name (Join-Path -Path $extract -ChildPath 'LocalAdminAudit') -Force -ErrorAction Stop
+      - name: Create or update the GitHub release
+        run: |
+          $zip = (Get-ChildItem -Path ./out -Filter 'LocalAdminAudit-*.zip' | Select-Object -First 1).FullName
+          gh release view $env:TAG *> $null
+          if ($LASTEXITCODE -eq 0) {
+              gh release upload $env:TAG $zip --clobber
+          }
+          else {
+              gh release create $env:TAG $zip --title "LocalAdminAudit $env:TAG" --notes "See [CHANGELOG.md](https://github.com/$env:GH_REPO/blob/$env:TAG/CHANGELOG.md) for the changes. Download LocalAdminAudit-*.zip, unblock it and extract it into a PSModulePath folder."
+          }
+          if ($LASTEXITCODE -ne 0) {
+              throw "gh release failed with exit code $LASTEXITCODE."
+          }

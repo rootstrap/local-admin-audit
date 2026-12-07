@@ -1,0 +1,614 @@
+{
+  "Tool": "LocalAdminAudit",
+  "GeneratedAt": "2026-12-07T14:44:54.7972835Z",
+  "Computers": [
+    {
+      "ComputerName": "SQL-01",
+      "Status": "Success",
+      "Online": true,
+      "Method": "WinRM",
+      "Message": "",
+      "MemberCount": 3,
+      "Members": [
+        {
+          "ComputerName": "SQL-01",
+          "MemberName": "Administrator",
+          "MemberDomain": "SQL-01",
+          "MemberSid": "S-1-5-21-905-915-925-500",
+          "MemberType": "User",
+          "IsLocal": true,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "SQL-01",
+          "MemberName": "Domain Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "SQL-01",
+          "MemberName": "SQL Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1402",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        }
+      ]
+    },
+    {
+      "ComputerName": "WS-0101",
+      "Status": "Success",
+      "Online": true,
+      "Method": "WinRM",
+      "Message": "",
+      "MemberCount": 4,
+      "Members": [
+        {
+          "ComputerName": "WS-0101",
+          "MemberName": "Administrator",
+          "MemberDomain": "WS-0101",
+          "MemberSid": "S-1-5-21-901-911-921-500",
+          "MemberType": "User",
+          "IsLocal": true,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0101",
+          "MemberName": "Domain Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0101",
+          "MemberName": "Workstation Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0101",
+          "MemberName": "LapsAdmin",
+          "MemberDomain": "WS-0101",
+          "MemberSid": "S-1-5-21-901-911-921-1001",
+          "MemberType": "User",
+          "IsLocal": true,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        }
+      ]
+    },
+    {
+      "ComputerName": "WS-0102",
+      "Status": "Success",
+      "Online": true,
+      "Method": "WinRM",
+      "Message": "",
+      "MemberCount": 4,
+      "Members": [
+        {
+          "ComputerName": "WS-0102",
+          "MemberName": "Administrator",
+          "MemberDomain": "WS-0102",
+          "MemberSid": "S-1-5-21-902-912-922-500",
+          "MemberType": "User",
+          "IsLocal": true,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0102",
+          "MemberName": "Domain Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0102",
+          "MemberName": "Workstation Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0102",
+          "MemberName": "jdoe",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1311",
+          "MemberType": "User",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        }
+      ]
+    },
+    {
+      "ComputerName": "WS-0103",
+      "Status": "Success",
+      "Online": true,
+      "Method": "WinRM",
+      "Message": "",
+      "MemberCount": 4,
+      "Members": [
+        {
+          "ComputerName": "WS-0103",
+          "MemberName": "Administrator",
+          "MemberDomain": "WS-0103",
+          "MemberSid": "S-1-5-21-903-913-923-500",
+          "MemberType": "User",
+          "IsLocal": true,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0103",
+          "MemberName": "Domain Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0103",
+          "MemberName": "Workstation Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0103",
+          "MemberName": "Domain Users",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        }
+      ]
+    },
+    {
+      "ComputerName": "WS-0104",
+      "Status": "Success",
+      "Online": true,
+      "Method": "WinRM",
+      "Message": "",
+      "MemberCount": 5,
+      "Members": [
+        {
+          "ComputerName": "WS-0104",
+          "MemberName": "Administrator",
+          "MemberDomain": "WS-0104",
+          "MemberSid": "S-1-5-21-904-914-924-500",
+          "MemberType": "User",
+          "IsLocal": true,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0104",
+          "MemberName": "Domain Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0104",
+          "MemberName": "Workstation Admins",
+          "MemberDomain": "CONTOSO",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+          "MemberType": "Group",
+          "IsLocal": false,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0104",
+          "MemberName": "S-1-5-21-1111111111-2222222222-3333333333-1187",
+          "MemberDomain": "",
+          "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1187",
+          "MemberType": "Unknown",
+          "IsLocal": false,
+          "IsOrphanedSid": true,
+          "Method": "WinRM"
+        },
+        {
+          "ComputerName": "WS-0104",
+          "MemberName": "helpdesk",
+          "MemberDomain": "WS-0104",
+          "MemberSid": "S-1-5-21-904-914-924-1002",
+          "MemberType": "User",
+          "IsLocal": true,
+          "IsOrphanedSid": false,
+          "Method": "WinRM"
+        }
+      ]
+    },
+    {
+      "ComputerName": "WS-0105",
+      "Status": "Unreachable",
+      "Online": false,
+      "Method": "",
+      "Message": "No response on TCP 5985, 135, 445 within 1000 ms.",
+      "MemberCount": 0,
+      "Members": []
+    },
+    {
+      "ComputerName": "WS-0106",
+      "Status": "AccessDenied",
+      "Online": true,
+      "Method": "WinRM",
+      "Message": "WinRM: Access is denied.",
+      "MemberCount": 0,
+      "Members": []
+    }
+  ],
+  "Findings": [
+    {
+      "ComputerName": "SQL-01",
+      "Account": ".\\Administrator",
+      "MemberName": "Administrator",
+      "MemberDomain": "SQL-01",
+      "MemberSid": "S-1-5-21-905-915-925-500",
+      "MemberType": "User",
+      "IsLocal": true,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Built-in Administrator account (RID 500)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "SQL-01",
+      "Account": "CONTOSO\\Domain Admins",
+      "MemberName": "Domain Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Domain Admins (RID 512)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "SQL-01",
+      "Account": "CONTOSO\\SQL Admins",
+      "MemberName": "SQL Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1402",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "DBA team on SQL servers",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0101",
+      "Account": ".\\Administrator",
+      "MemberName": "Administrator",
+      "MemberDomain": "WS-0101",
+      "MemberSid": "S-1-5-21-901-911-921-500",
+      "MemberType": "User",
+      "IsLocal": true,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Built-in Administrator account (RID 500)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0101",
+      "Account": "CONTOSO\\Domain Admins",
+      "MemberName": "Domain Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Domain Admins (RID 512)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0101",
+      "Account": "CONTOSO\\Workstation Admins",
+      "MemberName": "Workstation Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Desktop support team",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0101",
+      "Account": ".\\LapsAdmin",
+      "MemberName": "LapsAdmin",
+      "MemberDomain": "WS-0101",
+      "MemberSid": "S-1-5-21-901-911-921-1001",
+      "MemberType": "User",
+      "IsLocal": true,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "LAPS-managed local account",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0102",
+      "Account": ".\\Administrator",
+      "MemberName": "Administrator",
+      "MemberDomain": "WS-0102",
+      "MemberSid": "S-1-5-21-902-912-922-500",
+      "MemberType": "User",
+      "IsLocal": true,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Built-in Administrator account (RID 500)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0102",
+      "Account": "CONTOSO\\Domain Admins",
+      "MemberName": "Domain Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Domain Admins (RID 512)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0102",
+      "Account": "CONTOSO\\Workstation Admins",
+      "MemberName": "Workstation Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Desktop support team",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0102",
+      "Account": "CONTOSO\\jdoe",
+      "MemberName": "jdoe",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1311",
+      "MemberType": "User",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": true,
+      "Via": null,
+      "Status": "Unexpected",
+      "Reason": "Not in the expected-admins list; domain user added directly instead of through a group",
+      "Flags": [
+        "DomainUser"
+      ]
+    },
+    {
+      "ComputerName": "WS-0103",
+      "Account": ".\\Administrator",
+      "MemberName": "Administrator",
+      "MemberDomain": "WS-0103",
+      "MemberSid": "S-1-5-21-903-913-923-500",
+      "MemberType": "User",
+      "IsLocal": true,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Built-in Administrator account (RID 500)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0103",
+      "Account": "CONTOSO\\Domain Admins",
+      "MemberName": "Domain Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Domain Admins (RID 512)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0103",
+      "Account": "CONTOSO\\Workstation Admins",
+      "MemberName": "Workstation Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Desktop support team",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0103",
+      "Account": "CONTOSO\\Domain Users",
+      "MemberName": "Domain Users",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Unexpected",
+      "Reason": "Not in the expected-admins list; broad group: all of its members are local admins",
+      "Flags": [
+        "BroadGroup"
+      ]
+    },
+    {
+      "ComputerName": "WS-0104",
+      "Account": ".\\Administrator",
+      "MemberName": "Administrator",
+      "MemberDomain": "WS-0104",
+      "MemberSid": "S-1-5-21-904-914-924-500",
+      "MemberType": "User",
+      "IsLocal": true,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Built-in Administrator account (RID 500)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0104",
+      "Account": "CONTOSO\\Domain Admins",
+      "MemberName": "Domain Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-512",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Domain Admins (RID 512)",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0104",
+      "Account": "CONTOSO\\Workstation Admins",
+      "MemberName": "Workstation Admins",
+      "MemberDomain": "CONTOSO",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1105",
+      "MemberType": "Group",
+      "IsLocal": false,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Expected",
+      "Reason": "Desktop support team",
+      "Flags": []
+    },
+    {
+      "ComputerName": "WS-0104",
+      "Account": "S-1-5-21-1111111111-2222222222-3333333333-1187",
+      "MemberName": "S-1-5-21-1111111111-2222222222-3333333333-1187",
+      "MemberDomain": null,
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1187",
+      "MemberType": "Unknown",
+      "IsLocal": false,
+      "IsOrphanedSid": true,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Unexpected",
+      "Reason": "Not in the expected-admins list; orphaned SID of a deleted account",
+      "Flags": [
+        "OrphanedSid"
+      ]
+    },
+    {
+      "ComputerName": "WS-0104",
+      "Account": ".\\helpdesk",
+      "MemberName": "helpdesk",
+      "MemberDomain": "WS-0104",
+      "MemberSid": "S-1-5-21-904-914-924-1002",
+      "MemberType": "User",
+      "IsLocal": true,
+      "IsOrphanedSid": false,
+      "AccountEnabled": null,
+      "Via": null,
+      "Status": "Unexpected",
+      "Reason": "Not in the expected-admins list; non-built-in local account",
+      "Flags": [
+        "LocalAccount"
+      ]
+    }
+  ],
+  "Changes": [
+    {
+      "ChangeType": "NewComputer",
+      "ComputerName": "SQL-01",
+      "Account": null,
+      "MemberSid": null,
+      "MemberType": null
+    },
+    {
+      "ChangeType": "Added",
+      "ComputerName": "WS-0102",
+      "Account": "CONTOSO\\jdoe",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1311",
+      "MemberType": "User"
+    },
+    {
+      "ChangeType": "Added",
+      "ComputerName": "WS-0103",
+      "Account": "CONTOSO\\Domain Users",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-513",
+      "MemberType": "Group"
+    },
+    {
+      "ChangeType": "Removed",
+      "ComputerName": "WS-0104",
+      "Account": "CONTOSO\\contractor7",
+      "MemberSid": "S-1-5-21-1111111111-2222222222-3333333333-1290",
+      "MemberType": "User"
+    }
+  ]
+}
