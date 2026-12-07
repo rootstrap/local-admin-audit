@@ -46,6 +46,47 @@ It is strictly read-only: it never changes group membership and never tries pass
 
 You get one result per computer: `ComputerName`, `Status` (`Success`, `Unreachable`, `AccessDenied` or `Error`), `Online`, `Method`, `Message`, `MemberCount` and `Members`. Each member has `ComputerName`, `MemberName`, `MemberDomain`, `MemberSid`, `MemberType` (`User`, `Group` or `Unknown`), `IsLocal` (an account of the computer itself), `IsOrphanedSid` (a deleted account that only shows as a SID) and `Method`. Orphaned SIDs are listed by the ADSI method; the CIM methods may leave them out.
 
+### Flagging unexpected admins: `Test-LaaFinding`
+
+```powershell
+$findings = $results | Test-LaaFinding -ConfigPath .\laa.config.psd1
+$findings | Where-Object Status -eq 'Unexpected' | Select-Object ComputerName, Account, Flags, Reason
+
+# Also list who is inside the domain groups (nested groups resolved over LDAP)
+$findings = $results | Test-LaaFinding -ExpandGroups
+```
+
+Every membership gets a `Status` (`Expected` or `Unexpected`), a `Reason` and `Flags`. With no config, the computer's own built-in Administrator (RID 500) and Domain Admins (RID 512) are expected. Flags are set whatever the status:
+
+- `BroadGroup`: Everyone, Authenticated Users, Domain Users, BUILTIN\Users and similar groups (matched by SID, so localized names work).
+- `DomainUser`: an enabled domain user added directly instead of through a group. Users are looked up by SID over LDAP; if Active Directory cannot be reached you get one warning and they are flagged anyway.
+- `OrphanedSid`: a deleted account that only shows as a SID.
+- `LocalAccount`: a local user other than the built-in Administrator and the LAPS account.
+
+The config is a `.psd1` or `.json` file (see [`examples/laa.config.psd1`](examples/laa.config.psd1)) with `UseDefaultExpected`, `LapsAccountName`, `ExpectedMembers` and per-host or per-OU `Exceptions`. Entries are a name pattern (`'CONTOSO\Workstation Admins'`, `'*\SCCM-*'` for any domain, `'.\LapsAdmin'` for a local account) or a SID pattern (`'S-1-5-21-*-1105'`), with an optional `Reason`. OU exceptions look the computer up in AD. Unknown keys are rejected so a typo cannot quietly hide findings.
+
+`-ExpandGroups` adds one finding per nested member, with `Via` showing the group path (`CONTOSO\IT Admins > Helpdesk`). Each group is read once, so membership loops end. Broad groups are not expanded, and AD does not list members whose primary group is the group. Members of an expected group are expected unless their own rule says otherwise. Findings have `ComputerName`, `Account` (`DOMAIN\Name`, `.\Name` for local accounts, or the SID), `MemberName`, `MemberDomain`, `MemberSid`, `MemberType`, `IsLocal`, `IsOrphanedSid`, `AccountEnabled`, `Via`, `Status`, `Reason` and `Flags`. Computers that could not be read produce no findings.
+
+### Summaries: `Get-LaaSummary`
+
+```powershell
+$findings | Get-LaaSummary                  # per account: on how many computers it is admin
+$findings | Get-LaaSummary -By Computer     # per computer: how many unexpected admins
+```
+
+Per account you get `Account`, `MemberSid`, `MemberType`, `ComputerCount`, `UnexpectedComputerCount`, `Flags` and `Computers`. Local accounts are grouped by name, because each computer gives them a different SID. Per computer you get `ComputerName`, `AdminCount`, `ExpectedCount`, `UnexpectedCount`, `UnexpectedAdmins` and `Flags`.
+
+### What changed since last time: `Compare-LaaBaseline`
+
+```powershell
+$results | ConvertTo-Json -Depth 5 | Set-Content .\baseline.json
+# ... next month
+Get-LaaTarget | Get-LaaLocalAdmin | Compare-LaaBaseline -BaselinePath .\baseline.json
+Compare-LaaBaseline -BaselinePath .\2026-11.json -Path .\2026-12.json
+```
+
+Each change has `ChangeType` (`Added`, `Removed`, `NewComputer` or `LostComputer`), `ComputerName`, `Account`, `MemberSid` and `MemberType`. Memberships are matched by SID, or by `DOMAIN\Name` when there is no SID, so a renamed group is not a change. Only direct memberships are compared. If a computer could not be read in either run, its memberships are not compared, so an offline laptop does not show up as removed admins.
+
 ## Development
 
 Requirements: PowerShell 7+ or Windows PowerShell 5.1, plus the [Pester 5](https://pester.dev) and [PSScriptAnalyzer](https://github.com/PowerShell/PSScriptAnalyzer) modules:
@@ -67,6 +108,7 @@ Layout:
 
 - `src/LocalAdminAudit/` - the module (`Public/` holds exported functions, one per file, listed in `FunctionsToExport`; `Private/` holds internal helpers).
 - `tests/` - Pester tests and configuration.
+- `examples/` - sample `laa.config.psd1`.
 
 ## License
 
