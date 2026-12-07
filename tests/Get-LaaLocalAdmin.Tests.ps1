@@ -292,6 +292,22 @@ Describe 'Get-LaaLocalAdmin' {
             $member.IsOrphanedSid | Should -BeFalse
         }
 
+        It 'treats a local account as local when the computer is addressed by FQDN' {
+            Mock -ModuleName LocalAdminAudit -CommandName Test-LaaTcpPort -MockWith { 445 }
+            Mock -ModuleName LocalAdminAudit -CommandName Get-LaaAdsiLocalGroup -MockWith {
+                [pscustomobject] @{ Name = 'Administrators'; Path = 'WinNT://CONTOSO/pc1.contoso.com/Administrators'; Sid = 'S-1-5-32-544' }
+            }
+            Mock -ModuleName LocalAdminAudit -CommandName Get-LaaAdsiGroupMember -MockWith {
+                [pscustomobject] @{ Name = 'Administrator'; Path = 'WinNT://CONTOSO/PC1/Administrator'; ClassName = 'User'; Sid = 'S-1-5-21-9-9-9-500' }
+                [pscustomobject] @{ Name = 'jdoe'; Path = 'WinNT://CONTOSO/jdoe'; ClassName = 'User'; Sid = 'S-1-5-21-1-2-3-1104' }
+            }
+
+            $members = (Get-LaaLocalAdmin -ComputerName $script:Pc1Fqdn).Members
+
+            $members.MemberDomain | Should -Be @('PC1', 'CONTOSO')
+            $members.IsLocal | Should -Be @($true, $false)
+        }
+
         It 'reports unknown CIM classes as Unknown' {
             Mock -ModuleName LocalAdminAudit -CommandName Invoke-LaaCimQuery -MockWith {
                 New-CimAccount -ClassName 'Win32_SystemAccount' -Name 'INTERACTIVE' -Domain 'NT AUTHORITY' -Sid 'S-1-5-4'
@@ -428,6 +444,14 @@ Describe 'Invoke-LaaParallel' {
             Invoke-LaaParallel -InputObject @(1, 2, 3, 4) -ScriptBlock { Start-Sleep -Seconds 2 } -ThrottleLimit 4 | Out-Null
         }
         $clock.Elapsed.TotalSeconds | Should -BeLessThan 6
+    }
+
+    It 'runs no more items at once than the throttle limit' {
+        $clock = [System.Diagnostics.Stopwatch]::StartNew()
+        InModuleScope -ModuleName LocalAdminAudit {
+            Invoke-LaaParallel -InputObject @(1, 2, 3) -ScriptBlock { Start-Sleep -Seconds 1 } -ThrottleLimit 1 | Out-Null
+        }
+        $clock.Elapsed.TotalSeconds | Should -BeGreaterOrEqual 2.9
     }
 
     It 'stops items that exceed the timeout without waiting for them' {

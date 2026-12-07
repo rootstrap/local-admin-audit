@@ -107,17 +107,20 @@ function Get-LaaLocalAdmin {
             Activity       = 'Reading local Administrators members'
         }
 
-        foreach ($job in Invoke-LaaParallel @parallel) {
+        # ForEach-Object (not foreach) so each record is written as soon as its computer finishes.
+        Invoke-LaaParallel @parallel | ForEach-Object {
+            $job = $_
             $result = @($job.Output | Where-Object { $null -ne $_ -and $_.PSObject.TypeNames -contains 'LocalAdminAudit.ComputerResult' })
             if ($result.Count -gt 0) {
                 $result[0]
-                continue
             }
-            $message = $job.ErrorMessage
-            if ([string]::IsNullOrWhiteSpace($message)) {
-                $message = 'No result returned.'
+            else {
+                $message = $job.ErrorMessage
+                if ([string]::IsNullOrWhiteSpace($message)) {
+                    $message = 'No result returned.'
+                }
+                ConvertTo-LaaComputerResult -ComputerName ([string] $job.InputObject) -Status 'Error' -Message $message
             }
-            ConvertTo-LaaComputerResult -ComputerName ([string] $job.InputObject) -Status 'Error' -Message $message
         }
     }
 }
