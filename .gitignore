@@ -1,0 +1,12 @@
+# Test and build output
+TestResults.xml
+coverage.xml
+out/
+output/
+
+# Editor / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
