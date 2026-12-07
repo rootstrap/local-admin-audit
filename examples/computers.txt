@@ -1,0 +1,3 @@
+ws-0101.contoso.com
+ws-0102.contoso.com
+sql-01.contoso.com

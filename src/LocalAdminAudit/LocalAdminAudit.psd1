@@ -1,6 +1,6 @@
 @{
     RootModule           = 'LocalAdminAudit.psm1'
-    ModuleVersion        = '0.0.1'
+    ModuleVersion        = '0.1.0'
     GUID                 = '8ba20c14-fd5a-4080-9ab0-f63527031d6c'
     Author               = 'Rootstrap'
     CompanyName          = 'Rootstrap'
@@ -17,9 +17,10 @@
 
     PrivateData          = @{
         PSData = @{
-            Tags       = @('ActiveDirectory', 'Security', 'Audit', 'LocalAdmin', 'Windows')
-            LicenseUri = 'https://github.com/rootstrap/local-admin-audit/blob/main/LICENSE'
-            ProjectUri = 'https://github.com/rootstrap/local-admin-audit'
+            Tags         = @('ActiveDirectory', 'Security', 'Audit', 'LocalAdmin', 'LocalAdministrators', 'Administrators', 'Inventory', 'Report', 'Windows', 'PSEdition_Desktop', 'PSEdition_Core')
+            LicenseUri   = 'https://github.com/rootstrap/local-admin-audit/blob/main/LICENSE'
+            ProjectUri   = 'https://github.com/rootstrap/local-admin-audit'
+            ReleaseNotes = 'https://github.com/rootstrap/local-admin-audit/blob/main/CHANGELOG.md'
         }
     }
 }

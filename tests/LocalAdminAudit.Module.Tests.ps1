@@ -20,8 +20,33 @@ Describe 'LocalAdminAudit module' {
         $script:Module.Name | Should -Be 'LocalAdminAudit'
     }
 
-    It 'is version 0.0.1' {
-        $script:Module.Version.ToString() | Should -Be '0.0.1'
+    It 'is version 0.1.0' {
+        $script:Module.Version.ToString() | Should -Be '0.1.0'
+    }
+
+    It 'has the PowerShell Gallery metadata' {
+        $psData = (Import-PowerShellDataFile -Path $script:ManifestPath).PrivateData.PSData
+        $psData.ProjectUri | Should -Be 'https://github.com/rootstrap/local-admin-audit'
+        $psData.LicenseUri | Should -Be 'https://github.com/rootstrap/local-admin-audit/blob/main/LICENSE'
+        $psData.ReleaseNotes | Should -Not -BeNullOrEmpty
+        @($psData.Tags) | Should -Contain 'LocalAdmin'
+        foreach ($tag in $psData.Tags) {
+            $tag | Should -Match '^[A-Za-z0-9_]+$' -Because 'Gallery tags cannot contain spaces'
+        }
+        $script:Module.Description | Should -Not -BeNullOrEmpty
+        $script:Module.Author | Should -Not -BeNullOrEmpty
+    }
+
+    It 'keeps the attribution line right under the README title' {
+        $readme = Join-Path -Path (Split-Path -Path $script:ModuleRoot -Parent | Split-Path -Parent) -ChildPath 'README.md'
+        $lines = @(Get-Content -LiteralPath $readme -TotalCount 3 -Encoding UTF8)
+        $lines[0] | Should -Be '# local-admin-audit'
+        $lines[2] | Should -BeExactly 'Created using [Rootshift](https://rootshift.ai), by [Rootstrap](https://www.rootstrap.com).'
+    }
+
+    It 'has a changelog entry for its version' {
+        $changelog = Join-Path -Path (Split-Path -Path $script:ModuleRoot -Parent | Split-Path -Parent) -ChildPath 'CHANGELOG.md'
+        Get-Content -LiteralPath $changelog -Raw | Should -Match ('## \[' + [regex]::Escape($script:Module.Version.ToString()) + '\]')
     }
 
     It 'requires PowerShell 5.1 or later' {
