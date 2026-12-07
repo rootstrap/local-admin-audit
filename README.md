@@ -8,6 +8,43 @@ Status: early development. The MVP is being built in the open through the issues
 
 ## Usage
 
+### One command: `Invoke-LocalAdminAudit`
+
+```powershell
+Import-Module ./src/LocalAdminAudit/LocalAdminAudit.psd1
+
+# All enabled computers in Active Directory; reports go to .\reports
+Invoke-LocalAdminAudit -OutputPath .\reports
+
+# Workstations only, with your expected-admins list, compared with last month's run
+Invoke-LocalAdminAudit -SearchBase 'OU=Workstations,DC=contoso,DC=com' -ExcludeServers `
+    -ConfigPath .\laa.config.psd1 -BaselinePath .\reports\2026-11.json -OutputPath .\reports -ReportName 2026-12
+
+# A list of hosts instead of AD
+Invoke-LocalAdminAudit -Path .\computers.txt -OutputPath .\reports
+'pc01', 'pc02' | Invoke-LocalAdminAudit -OutputPath .\reports
+```
+
+It runs the steps below in order (targets, collection, analysis, optional baseline diff) and writes four files named after `-ReportName` (default `LocalAdminAudit-<yyyyMMdd-HHmmss>`):
+
+- `<name>-memberships.csv`: one row per membership with `ComputerName`, `Account`, `MemberName`, `MemberDomain`, `MemberSid`, `MemberType`, `IsLocal`, `IsOrphanedSid`, `AccountEnabled`, `Via`, `Status`, `Reason` and `Flags` (joined with `; `).
+- `<name>-status.csv`: the computers that could not be read (unreachable, access denied, error) with `ComputerName`, `Status`, `Online`, `Method`, `MemberCount` and `Message`. Every computer's status is in the JSON.
+- `<name>.json`: the whole run (computers with their members and status, findings, changes). Pass it as `-BaselinePath` next time.
+- `<name>.html`: a single file with summary cards, the top unexpected accounts, a sortable and filterable membership table, the computers that could not be read and, with `-BaselinePath`, the changes. CSS and JavaScript are inline, nothing is loaded from the network, and every value is HTML-encoded.
+
+CSV values that a spreadsheet would run as a formula (starting with `=`, `+`, `-` or `@`) get a leading `'`. If the `-BaselinePath` file does not exist yet (first scheduled run), you get a warning and no comparison. The command also accepts `-Filter`, `-ActiveWithinDays`, `-Server`, `-Credential` (used for LDAP and for reading the computers, never stored), `-Method`, `-ThrottleLimit`, `-TimeoutSeconds` and `-ExpandGroups`, with the same meaning as in the commands below.
+
+It returns one result with `ComputerCount`, `SuccessCount`, `UnreachableCount`, `AccessDeniedCount`, `ErrorCount`, `MembershipCount`, `UnexpectedCount`, `UnexpectedComputerCount`, `ChangeCount`, `ExitCode`, the four file paths, and the `Results`, `Findings` and `Changes` objects.
+
+For a scheduled task, `-FailOnUnexpected` sets `ExitCode` and `$LASTEXITCODE` to 1 when any unexpected membership is found (0 otherwise). The function never calls `exit` itself, so end the task command with `exit $LASTEXITCODE`:
+
+```text
+# Task Scheduler action: Program pwsh.exe (or powershell.exe), arguments:
+-NoProfile -Command "Import-Module C:\Tools\LocalAdminAudit; Invoke-LocalAdminAudit -OutputPath D:\Reports -ReportName latest -BaselinePath D:\Reports\latest.json -ConfigPath C:\Tools\laa.config.psd1 -FailOnUnexpected; exit $LASTEXITCODE"
+```
+
+With a fixed `-ReportName`, the baseline is read before the new files replace it, so each run is compared with the previous one.
+
 ### Choosing targets: `Get-LaaTarget`
 
 ```powershell
@@ -85,7 +122,7 @@ Get-LaaTarget | Get-LaaLocalAdmin | Compare-LaaBaseline -BaselinePath .\baseline
 Compare-LaaBaseline -BaselinePath .\2026-11.json -Path .\2026-12.json
 ```
 
-Each change has `ChangeType` (`Added`, `Removed`, `NewComputer` or `LostComputer`), `ComputerName`, `Account`, `MemberSid` and `MemberType`. Memberships are matched by SID, or by `DOMAIN\Name` when there is no SID, so a renamed group is not a change. Only direct memberships are compared. If a computer could not be read in either run, its memberships are not compared, so an offline laptop does not show up as removed admins.
+`-BaselinePath` and `-Path` also accept the JSON report of `Invoke-LocalAdminAudit`. Each change has `ChangeType` (`Added`, `Removed`, `NewComputer` or `LostComputer`), `ComputerName`, `Account`, `MemberSid` and `MemberType`. Memberships are matched by SID, or by `DOMAIN\Name` when there is no SID, so a renamed group is not a change. Only direct memberships are compared. If a computer could not be read in either run, its memberships are not compared, so an offline laptop does not show up as removed admins.
 
 ## Development
 
