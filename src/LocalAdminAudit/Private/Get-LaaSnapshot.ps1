@@ -9,6 +9,9 @@ function Get-LaaSnapshot {
         direct membership. A computer record whose Status is not Success is known but
         unreadable, so its memberships are not compared.
 
+        A JSON report from Invoke-LocalAdminAudit (one object with a Computers list)
+        is unwrapped to its computer records.
+
         Returns Computers (name -> $true when readable) and Memberships
         (computer|account key -> row), both case-insensitive.
     #>
@@ -23,7 +26,19 @@ function Get-LaaSnapshot {
     $computers = New-Object -TypeName 'System.Collections.Generic.Dictionary[string,bool]' -ArgumentList $comparer
     $memberships = New-Object -TypeName 'System.Collections.Generic.Dictionary[string,object]' -ArgumentList $comparer
 
-    foreach ($item in $InputObject) {
+    $items = foreach ($item in $InputObject) {
+        if ($null -eq $item) {
+            continue
+        }
+        if ($null -eq (Get-LaaPropertyValue -InputObject $item -Name 'ComputerName') -and $null -ne $item.PSObject.Properties['Computers']) {
+            @($item.Computers)
+        }
+        else {
+            $item
+        }
+    }
+
+    foreach ($item in @($items)) {
         if ($null -eq $item) {
             continue
         }

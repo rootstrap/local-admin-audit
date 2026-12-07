@@ -10,7 +10,7 @@
     CompatiblePSEditions = @('Desktop', 'Core')
 
     # Keep this list explicit: one entry per file in Public/.
-    FunctionsToExport    = @('Get-LaaTarget', 'Get-LaaLocalAdmin', 'Test-LaaFinding', 'Get-LaaSummary', 'Compare-LaaBaseline')
+    FunctionsToExport    = @('Get-LaaTarget', 'Get-LaaLocalAdmin', 'Test-LaaFinding', 'Get-LaaSummary', 'Compare-LaaBaseline', 'Invoke-LocalAdminAudit')
     CmdletsToExport      = @()
     VariablesToExport    = @()
     AliasesToExport      = @()
